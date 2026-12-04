@@ -1,2 +1,3 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_hola_mon_hola_mon,hola_mon.hola_mon,model_hola_mon_hola_mon,base.group_user,1,1,1,1
+access_hola_mon_user,hola.mon.user,model_hola_mon,base.group_user,1,1,1,1
+
