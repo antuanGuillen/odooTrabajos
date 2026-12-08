@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- CURS -->
+    <record id="view_matricula_curs_list" model="ir.ui.view">
+        <field name="name">matricula.curs.list</field>
+        <field name="model">matricula.curs</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="data_inici"/>
+                <field name="data_fi"/>
+                <field name="edat_minima"/>
+                <field name="places_ocupades"/>
+                <field name="capacitat_maxima"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_matricula_curs_form" model="ir.ui.view">
+        <field name="name">matricula.curs.form</field>
+        <field name="model">matricula.curs</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="data_inici"/>
+                            <field name="data_fi"/>
+                        </group>
+                        <group>
+                            <field name="edat_minima"/>
+                            <field name="capacitat_maxima"/>
+                            <field name="places_ocupades"/>
+                        </group>
+                    </group>
+                    <field name="inscripcio_ids">
+                        <list>
+                            <field name="alumne_id"/>
+                            <field name="data_inscripcio"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ALUMNE -->
+    <record id="view_matricula_alumne_list" model="ir.ui.view">
+        <field name="name">matricula.alumne.list</field>
+        <field name="model">matricula.alumne</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="nif"/>
+                <field name="edat"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- INSCRIPCIÓ -->
+    <record id="view_matricula_inscripcio_list" model="ir.ui.view">
+        <field name="name">matricula.inscripcio.list</field>
+        <field name="model">matricula.inscripcio</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="alumne_id"/>
+                <field name="curs_id"/>
+                <field name="data_inscripcio"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_matricula_inscripcio_form" model="ir.ui.view">
+        <field name="name">matricula.inscripcio.form</field>
+        <field name="model">matricula.inscripcio</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="curs_id"/>
+                        <field name="alumne_elegible_ids" invisible="1"/>
+                        <field name="alumne_id" domain="[('id', 'in', alumne_elegible_ids)]"/>
+                        <field name="data_inscripcio"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ACCIONS I MENÚS -->
+    <record id="action_matricula_inscripcio" model="ir.actions.act_window">
+        <field name="name">Inscripcions</field>
+        <field name="res_model">matricula.inscripcio</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_matricula_curs" model="ir.actions.act_window">
+        <field name="name">Cursos</field>
+        <field name="res_model">matricula.curs</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_matricula_alumne" model="ir.actions.act_window">
+        <field name="name">Alumnes</field>
+        <field name="res_model">matricula.alumne</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_matricula_root" name="Matrícules"/>
+    <menuitem id="menu_matricula_inscripcio" name="Inscripcions" parent="menu_matricula_root" action="action_matricula_inscripcio" sequence="10"/>
+    <menuitem id="menu_matricula_curs" name="Cursos" parent="menu_matricula_root" action="action_matricula_curs" sequence="20"/>
+    <menuitem id="menu_matricula_alumne" name="Alumnes" parent="menu_matricula_root" action="action_matricula_alumne" sequence="30"/>
+</odoo>

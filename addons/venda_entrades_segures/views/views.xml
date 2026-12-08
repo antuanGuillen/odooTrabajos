@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ESDEVENIMENT -->
+    <record id="view_esdeveniment_list" model="ir.ui.view">
+        <field name="name">venda_entrades_segures.esdeveniment.list</field>
+        <field name="model">venda_entrades_segures.esdeveniment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="data_inici"/>
+                <field name="preu_base"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_esdeveniment_form" model="ir.ui.view">
+        <field name="name">venda_entrades_segures.esdeveniment.form</field>
+        <field name="model">venda_entrades_segures.esdeveniment</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="data_inici"/>
+                        <field name="preu_base"/>
+                    </group>
+                    <field name="tiquet_ids" readonly="1">
+                        <list>
+                            <field name="comprador_id"/>
+                            <field name="codi_seguretat"/>
+                            <field name="preu_final"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ETIQUETA -->
+    <record id="view_etiqueta_list" model="ir.ui.view">
+        <field name="name">venda_entrades_segures.etiqueta.list</field>
+        <field name="model">venda_entrades_segures.etiqueta</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- TIQUET -->
+    <record id="view_tiquet_list" model="ir.ui.view">
+        <field name="name">venda_entrades_segures.tiquet.list</field>
+        <field name="model">venda_entrades_segures.tiquet</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="esdeveniment_id"/>
+                <field name="comprador_id"/>
+                <field name="codi_seguretat"/>
+                <field name="preu_final"/>
+                <field name="data_limit_acces"/>
+                <field name="etiquetes_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_tiquet_form" model="ir.ui.view">
+        <field name="name">venda_entrades_segures.tiquet.form</field>
+        <field name="model">venda_entrades_segures.tiquet</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="foto_comprador" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1><field name="codi_seguretat" placeholder="Codi de seguretat"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="comprador_id"/>
+                            <field name="esdeveniment_id"/>
+                            <field name="etiquetes_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        </group>
+                        <group>
+                            <field name="preu_final"/>
+                            <field name="data_limit_acces"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Clàusules legals">
+                            <field name="clausules_legals"/>
+                        </page>
+                        <page string="Entrades relacionades">
+                            <field name="entrades_relacionades_ids">
+                                <list>
+                                    <field name="comprador_id"/>
+                                    <field name="codi_seguretat"/>
+                                    <field name="preu_final"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ACCIONS I MENÚS -->
+    <record id="action_tiquet" model="ir.actions.act_window">
+        <field name="name">Entrades</field>
+        <field name="res_model">venda_entrades_segures.tiquet</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_esdeveniment" model="ir.actions.act_window">
+        <field name="name">Esdeveniments</field>
+        <field name="res_model">venda_entrades_segures.esdeveniment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_etiqueta" model="ir.actions.act_window">
+        <field name="name">Etiquetes</field>
+        <field name="res_model">venda_entrades_segures.etiqueta</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_ves_root" name="Entrades Segures"/>
+    <menuitem id="menu_ves_tiquet" name="Entrades" parent="menu_ves_root" action="action_tiquet" sequence="10"/>
+    <menuitem id="menu_ves_esdeveniment" name="Esdeveniments" parent="menu_ves_root" action="action_esdeveniment" sequence="20"/>
+    <menuitem id="menu_ves_etiqueta" name="Etiquetes" parent="menu_ves_root" action="action_etiqueta" sequence="30"/>
+</odoo>

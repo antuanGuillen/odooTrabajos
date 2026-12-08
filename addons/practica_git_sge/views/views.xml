@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_practica" model="ir.actions.act_window">
+        <field name="name">Pràctiques</field>
+        <field name="res_model">practica_git_sge.practica</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_practica_root" name="Pràctica Git"/>
+    <menuitem id="menu_practica" name="Pràctiques" parent="menu_practica_root" action="action_practica"/>
+</odoo>

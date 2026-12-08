@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Registre de prova per al search_read de l'avaluació -->
+    <record id="registre_prova" model="practica_tipus_camps.registre">
+        <field name="name">Registre de prova</field>
+        <field name="quantitat">10</field>
+        <field name="descripcio">Text llarg de prova per al camp de tipus text.</field>
+        <field name="preu">19.99</field>
+        <field name="actiu" eval="True"/>
+        <field name="data" eval="time.strftime('%Y-%m-%d')"/>
+        <field name="data_hora" eval="time.strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="contingut_html"><![CDATA[<p>Contingut <b>HTML</b> de prova</p>]]></field>
+        <field name="estat">confirmat</field>
+    </record>
+</odoo>

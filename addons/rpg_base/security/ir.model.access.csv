@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rpg_personatge_user,rpg.personatge user,model_rpg_personatge,base.group_user,1,1,1,1
+access_rpg_classe_user,rpg.classe user,model_rpg_classe,base.group_user,1,1,1,1
+access_rpg_habilitat_user,rpg.habilitat user,model_rpg_habilitat,base.group_user,1,1,1,1
+access_rpg_missio_user,rpg.missio user,model_rpg_missio,base.group_user,1,1,1,1
+access_rpg_gremi_user,rpg.gremi user,model_rpg_gremi,base.group_user,1,1,1,1
+access_rpg_avaluador_user,rpg.avaluador user,model_rpg_avaluador,base.group_user,1,1,1,1

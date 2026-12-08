@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_comanda_especial_list" model="ir.ui.view">
+        <field name="name">comanda.especial.list</field>
+        <field name="model">comanda.especial</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="data_comanda"/>
+                <field name="estat"/>
+                <field name="regal_promocional"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_comanda_especial_form" model="ir.ui.view">
+        <field name="name">comanda.especial.form</field>
+        <field name="model">comanda.especial</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="estat" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="data_comanda"/>
+                        <field name="instruccions_lliurament"/>
+                        <field name="regal_promocional"/>
+                        <field name="comanda_id" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_comanda_especial" model="ir.actions.act_window">
+        <field name="name">Comandes especials</field>
+        <field name="res_model">comanda.especial</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

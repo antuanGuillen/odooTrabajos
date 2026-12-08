@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap');
+
+.o_rpg_kanban .o_kanban_record {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 6px !important;
+}
+
+.mtg-card {
+    width: 250px;
+    min-height: 350px;
+    margin: 0 auto;
+    border: 8px solid #1b1b1b;
+    border-radius: 16px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #1b1b1b;
+    background: linear-gradient(160deg, #d9d4c5 0%, #a9a291 100%);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.mtg-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55);
+}
+.mtg-card-small { width: 200px; min-height: 290px; }
+
+/* Colors per classe */
+.mtg-guerrer { background: linear-gradient(160deg, #f5b7a5 0%, #c0392b 55%, #6e1a12 100%); }
+.mtg-mag     { background: linear-gradient(160deg, #b5d3f5 0%, #2e6fc0 55%, #142f5c 100%); }
+.mtg-lladre  { background: linear-gradient(160deg, #b8b8b8 0%, #444444 55%, #111111 100%); color: #f1f1f1; }
+.mtg-clergue { background: linear-gradient(160deg, #fffbe6 0%, #e8d77a 55%, #a88f1f 100%); }
+.mtg-arquer  { background: linear-gradient(160deg, #c8f0c0 0%, #3d9a3a 55%, #1a4a19 100%); }
+
+.mtg-header, .mtg-type {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.78);
+    color: #1b1b1b;
+    border: 2px solid #3a3a3a;
+    border-radius: 8px;
+    padding: 3px 8px;
+}
+.mtg-name {
+    font-family: 'Cinzel', 'Georgia', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+.mtg-level { font-weight: 700; font-size: 0.9rem; }
+.mtg-type { font-style: italic; font-size: 0.8rem; }
+
+.mtg-image {
+    border: 3px solid #3a3a3a;
+    border-radius: 4px;
+    height: 160px;
+    overflow: hidden;
+    background: #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.mtg-card-small .mtg-image { height: 120px; }
+.mtg-image .o_field_image, .mtg-image img, .mtg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mtg-body {
+    flex: 1;
+    background: rgba(250, 245, 230, 0.92);
+    color: #1b1b1b;
+    border: 2px solid #3a3a3a;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-family: 'Georgia', serif;
+    font-size: 0.8rem;
+    line-height: 1.25;
+    white-space: pre-wrap;
+    overflow: hidden;
+}

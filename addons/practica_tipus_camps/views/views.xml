@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_registre_list" model="ir.ui.view">
+        <field name="name">practica_tipus_camps.registre.list</field>
+        <field name="model">practica_tipus_camps.registre</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="quantitat"/>
+                <field name="preu"/>
+                <field name="data"/>
+                <field name="actiu"/>
+                <field name="estat"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_registre_form" model="ir.ui.view">
+        <field name="name">practica_tipus_camps.registre.form</field>
+        <field name="model">practica_tipus_camps.registre</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="estat" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <field name="imatge" widget="image" class="oe_avatar"/>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="quantitat"/>
+                            <field name="preu"/>
+                            <field name="actiu"/>
+                        </group>
+                        <group>
+                            <field name="data"/>
+                            <field name="data_hora"/>
+                            <field name="fitxer" filename="fitxer_nom"/>
+                            <field name="fitxer_nom" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Descripció"><field name="descripcio"/></page>
+                        <page string="HTML"><field name="contingut_html"/></page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_registre" model="ir.actions.act_window">
+        <field name="name">Registres</field>
+        <field name="res_model">practica_tipus_camps.registre</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_registre_root" name="Tipus de Camps"/>
+    <menuitem id="menu_registre" name="Registres" parent="menu_registre_root" action="action_registre"/>
+</odoo>

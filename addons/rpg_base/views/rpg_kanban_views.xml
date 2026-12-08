@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Kanban extern: cartes estil "Magic" -->
+    <record id="view_rpg_personatge_kanban" model="ir.ui.view">
+        <field name="name">rpg.personatge.kanban</field>
+        <field name="model">rpg.personatge</field>
+        <field name="arch" type="xml">
+            <kanban class="o_rpg_kanban">
+                <field name="id"/>
+                <field name="classe"/>
+                <field name="color"/>
+                <templates>
+                    <!-- En Odoo 19 la plantilla s'anomena "card" (abans "kanban-box") -->
+                    <t t-name="card" class="p-0 border-0 bg-transparent">
+                        <a type="open" class="text-reset text-decoration-none">
+                            <div t-attf-class="mtg-card mtg-#{record.classe.raw_value}">
+                                <div class="mtg-header">
+                                    <span class="mtg-name"><field name="name"/></span>
+                                    <span class="mtg-level">★ <field name="nivell"/></span>
+                                </div>
+                                <div class="mtg-image">
+                                    <field name="image" widget="image" options="{'img_class': 'mtg-img'}"/>
+                                </div>
+                                <div class="mtg-type"><field name="classe"/></div>
+                                <div class="mtg-body">
+                                    <field name="descripcio"/>
+                                </div>
+                            </div>
+                        </a>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Formulari del gremi amb kanban intern (cartes encastades) -->
+    <record id="view_rpg_gremi_form" model="ir.ui.view">
+        <field name="name">rpg.gremi.form</field>
+        <field name="model">rpg.gremi</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nom del gremi"/></h1>
+                    </div>
+                    <group>
+                        <field name="lema"/>
+                    </group>
+                    <separator string="Membres"/>
+                    <field name="membre_ids" mode="kanban">
+                        <kanban class="o_rpg_kanban">
+                            <field name="id"/>
+                            <field name="classe"/>
+                            <templates>
+                                <t t-name="card" class="p-0 border-0 bg-transparent">
+                                    <div t-attf-class="mtg-card mtg-card-small mtg-#{record.classe.raw_value}">
+                                        <div class="mtg-header">
+                                            <span class="mtg-name"><field name="name"/></span>
+                                            <span class="mtg-level">★ <field name="nivell"/></span>
+                                        </div>
+                                        <div class="mtg-image">
+                                            <field name="image" widget="image" options="{'img_class': 'mtg-img'}"/>
+                                        </div>
+                                        <div class="mtg-type"><field name="classe"/></div>
+                                        <div class="mtg-body">
+                                            <field name="descripcio"/>
+                                        </div>
+                                    </div>
+                                </t>
+                            </templates>
+                        </kanban>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- HERÈNCIA DE VISTA: insereix instruccions_lliurament després de la data -->
+    <record id="view_restaurant_comanda_form_inherit" model="ir.ui.view">
+        <field name="name">restaurant.comanda.form.inherit.instruccions</field>
+        <field name="model">restaurant.comanda</field>
+        <field name="inherit_id" ref="view_restaurant_comanda_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='data_comanda']" position="after">
+                <field name="instruccions_lliurament"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

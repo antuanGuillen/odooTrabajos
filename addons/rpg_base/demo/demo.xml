@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===== CLASSES (referenciades amb ref) ===== -->
+    <record id="classe_guerrer" model="rpg.classe">
+        <field name="name">Guerrer</field>
+        <field name="vida_base">150</field>
+        <field name="descripcio">Lluitador cos a cos</field>
+    </record>
+    <record id="classe_mag" model="rpg.classe">
+        <field name="name">Mag</field>
+        <field name="vida_base">80</field>
+        <field name="usa_mana" eval="True"/>
+        <field name="descripcio">Domina els arcans</field>
+    </record>
+    <record id="classe_lladre" model="rpg.classe">
+        <field name="name">Lladre</field>
+        <field name="vida_base">100</field>
+        <field name="descripcio">Àgil i sigil·lós</field>
+    </record>
+    <record id="classe_clergue" model="rpg.classe">
+        <field name="name">Clergue</field>
+        <field name="vida_base">110</field>
+        <field name="usa_mana" eval="True"/>
+        <field name="descripcio">Guaridor sagrat</field>
+    </record>
+
+    <!-- ===== GREMI ===== -->
+    <record id="gremi_drac_roig" model="rpg.gremi">
+        <field name="name">Orde del Drac Roig</field>
+        <field name="lema">Foc, acer i honor</field>
+    </record>
+
+    <!-- ===== MISSIONS ===== -->
+    <record id="missio_cova" model="rpg.missio">
+        <field name="name">La cova dels goblins</field>
+        <field name="dificultat">2</field>
+        <field name="recompensa_xp">150</field>
+        <field name="progres">40</field>
+        <field name="state">activa</field>
+    </record>
+    <record id="missio_drac" model="rpg.missio">
+        <field name="name">Derrotar el drac de Montgó</field>
+        <field name="dificultat">9</field>
+        <field name="recompensa_xp">5000</field>
+        <field name="progres">0</field>
+        <field name="state">esborrany</field>
+    </record>
+    <record id="missio_reliquia" model="rpg.missio">
+        <field name="name">Recuperar la relíquia perduda</field>
+        <field name="dificultat">5</field>
+        <field name="recompensa_xp">900</field>
+        <field name="progres">100</field>
+        <field name="state">completada</field>
+    </record>
+
+    <!-- ===== PERSONATGES =====
+         - image: type="base64" + file
+         - data_creacio: eval (avui - 30 dies)
+         - habilitat_ids: tripleta (0, 0, {...}) crea i vincula la habilitat
+         - classe_id / gremi_id: ref a registres del mateix XML -->
+    <record id="heroi_brakka" model="rpg.personatge">
+        <field name="name">Brakka la Indomable</field>
+        <field name="image" type="base64" file="rpg_base/static/img/guerrer.png"/>
+        <field name="classe">guerrer</field>
+        <field name="classe_id" ref="classe_guerrer"/>
+        <field name="gremi_id" ref="gremi_drac_roig"/>
+        <field name="nivell">12</field>
+        <field name="vida">140</field>
+        <field name="experiencia">65</field>
+        <field name="llegendari" eval="True"/>
+        <field name="state">actiu</field>
+        <field name="missio_actual_id" ref="missio_cova"/>
+        <field name="data_creacio" eval="(DateTime.today() - relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="descripcio">Fúria berserker: quan la seua vida baixa del 30%, duplica el dany. Mai ha retrocedit en una batalla.</field>
+        <field name="habilitat_ids" eval="[(0, 0, {'name': 'Cop devastador', 'poder': 60, 'tipus': 'fisica'}), (0, 0, {'name': 'Crit de guerra', 'poder': 25, 'tipus': 'suport'})]"/>
+        <field name="missio_ids" eval="[(6, 0, [ref('missio_reliquia')])]"/>
+    </record>
+
+    <record id="heroi_elandra" model="rpg.personatge">
+        <field name="name">Elandra l'Arcana</field>
+        <field name="image" type="base64" file="rpg_base/static/img/mag.png"/>
+        <field name="classe">mag</field>
+        <field name="classe_id" ref="classe_mag"/>
+        <field name="gremi_id" ref="gremi_drac_roig"/>
+        <field name="nivell">9</field>
+        <field name="vida">55</field>
+        <field name="mana">220</field>
+        <field name="experiencia">40</field>
+        <field name="state">actiu</field>
+        <field name="data_creacio" eval="(DateTime.today() - relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="descripcio">Bola de foc: inflingeix 8 de dany a totes les criatures. Pot llegir els vents de la màgia.</field>
+        <field name="habilitat_ids" eval="[(0, 0, {'name': 'Bola de foc', 'poder': 80, 'tipus': 'magica'}), (0, 0, {'name': 'Escut arcà', 'poder': 30, 'tipus': 'suport'})]"/>
+    </record>
+
+    <record id="heroi_sombra" model="rpg.personatge">
+        <field name="name">Sombra</field>
+        <field name="image" type="base64" file="rpg_base/static/img/lladre.png"/>
+        <field name="classe">lladre</field>
+        <field name="classe_id" ref="classe_lladre"/>
+        <field name="nivell">3</field>
+        <field name="vida">25</field>
+        <field name="experiencia">15</field>
+        <field name="state">ferit</field>
+        <field name="data_creacio" eval="(DateTime.today() - relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="descripcio">Atac furtiu: si ataca des de l'ombra, no pot ser bloquejat. Ningú coneix el seu nom real.</field>
+        <field name="habilitat_ids" eval="[(0, 0, {'name': 'Pas furtiu', 'poder': 20, 'tipus': 'fisica'})]"/>
+    </record>
+
+    <record id="heroi_aurelia" model="rpg.personatge">
+        <field name="name">Germana Aurèlia</field>
+        <field name="image" type="base64" file="rpg_base/static/img/clergue.png"/>
+        <field name="classe">clergue</field>
+        <field name="classe_id" ref="classe_clergue"/>
+        <field name="gremi_id" ref="gremi_drac_roig"/>
+        <field name="nivell">7</field>
+        <field name="vida">95</field>
+        <field name="experiencia">80</field>
+        <field name="state">nou</field>
+        <field name="data_creacio" eval="(DateTime.today() - relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="descripcio">Llum sagrada: guareix 5 punts de vida a tots els aliats. Protegeix els febles.</field>
+        <field name="habilitat_ids" eval="[(0, 0, {'name': 'Llum sagrada', 'poder': 45, 'tipus': 'magica'})]"/>
+    </record>
+
+    <record id="heroi_kael" model="rpg.personatge">
+        <field name="name">Kael Ullfí</field>
+        <field name="image" type="base64" file="rpg_base/static/img/arquer.png"/>
+        <field name="classe">arquer</field>
+        <field name="nivell">2</field>
+        <field name="vida">70</field>
+        <field name="actiu" eval="False"/>
+        <field name="state">bloquejat</field>
+        <field name="data_creacio" eval="(DateTime.today() - relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="descripcio">Tir precís: ignora la defensa de l'enemic. Retirat de les aventures (inactiu).</field>
+        <field name="habilitat_ids" eval="[(0, 0, {'name': 'Pluja de fletxes', 'poder': 35, 'tipus': 'fisica'})]"/>
+    </record>
+
+    <!-- ===== REGISTRES DE CONTROL (rpg.avaluador) ===== -->
+    <record id="avaluador_img" model="rpg.avaluador">
+        <field name="nom_model">rpg.personatge</field>
+        <field name="ext_id">rpg_base.heroi_brakka</field>
+        <field name="requisit">img</field>
+    </record>
+    <record id="avaluador_ref" model="rpg.avaluador">
+        <field name="nom_model">rpg.personatge</field>
+        <field name="ext_id">rpg_base.heroi_brakka</field>
+        <field name="requisit">ref</field>
+    </record>
+    <record id="avaluador_dat" model="rpg.avaluador">
+        <field name="nom_model">rpg.personatge</field>
+        <field name="ext_id">rpg_base.heroi_brakka</field>
+        <field name="requisit">dat</field>
+    </record>
+    <record id="avaluador_m2m" model="rpg.avaluador">
+        <field name="nom_model">rpg.personatge</field>
+        <field name="ext_id">rpg_base.heroi_brakka</field>
+        <field name="requisit">m2m</field>
+    </record>
+</odoo>

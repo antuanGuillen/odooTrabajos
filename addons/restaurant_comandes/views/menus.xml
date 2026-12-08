@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_restaurant_root" name="Restaurant"/>
+    <menuitem id="menu_restaurant_comanda" name="Comandes" parent="menu_restaurant_root" action="action_restaurant_comanda" sequence="10"/>
+    <menuitem id="menu_comanda_urgent" name="Comandes urgents" parent="menu_restaurant_root" action="action_comanda_urgent" sequence="20"/>
+    <menuitem id="menu_comanda_especial" name="Comandes especials" parent="menu_restaurant_root" action="action_comanda_especial" sequence="30"/>
+</odoo>

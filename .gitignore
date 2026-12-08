@@ -1,0 +1,17 @@
+# Dades de PostgreSQL i sessions/filestore d'Odoo (si es munten com a carpetes locals)
+postgresql/
+pgdata/
+db-data/
+odoo-data/
+odoo-web-data/
+filestore/
+sessions/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+
+# IDE
+.idea/
+.vscode/

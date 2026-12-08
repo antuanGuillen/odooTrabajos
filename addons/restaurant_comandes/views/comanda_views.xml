@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_restaurant_comanda_list" model="ir.ui.view">
+        <field name="name">restaurant.comanda.list</field>
+        <field name="model">restaurant.comanda</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="data_comanda"/>
+                <field name="estat"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista formulari ORIGINAL -->
+    <record id="view_restaurant_comanda_form" model="ir.ui.view">
+        <field name="name">restaurant.comanda.form</field>
+        <field name="model">restaurant.comanda</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="estat" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="data_comanda"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_restaurant_comanda" model="ir.actions.act_window">
+        <field name="name">Comandes</field>
+        <field name="res_model">restaurant.comanda</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

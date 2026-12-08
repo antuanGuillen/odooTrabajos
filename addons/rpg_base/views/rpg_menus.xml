@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Acció principal: kanban per defecte + filtre "actius" activat per defecte -->
+    <record id="action_rpg_personatge" model="ir.actions.act_window">
+        <field name="name">Personatges</field>
+        <field name="res_model">rpg.personatge</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="view_id" ref="view_rpg_personatge_kanban"/>
+        <field name="search_view_id" ref="view_search_rpg_personatge"/>
+        <field name="context">{'search_default_filtre_actiu': 1}</field>
+    </record>
+    <record id="action_rpg_classe" model="ir.actions.act_window">
+        <field name="name">Classes</field>
+        <field name="res_model">rpg.classe</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_rpg_missio" model="ir.actions.act_window">
+        <field name="name">Missions</field>
+        <field name="res_model">rpg.missio</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_rpg_habilitat" model="ir.actions.act_window">
+        <field name="name">Habilitats</field>
+        <field name="res_model">rpg.habilitat</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_rpg_gremi" model="ir.actions.act_window">
+        <field name="name">Gremis</field>
+        <field name="res_model">rpg.gremi</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_rpg_avaluador" model="ir.actions.act_window">
+        <field name="name">Avaluador</field>
+        <field name="res_model">rpg.avaluador</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_rpg_root" name="Joc de Rol" action="action_rpg_personatge"/>
+    <menuitem id="menu_rpg_personatge" name="Personatges" parent="menu_rpg_root" action="action_rpg_personatge" sequence="10"/>
+    <menuitem id="menu_rpg_gremi" name="Gremis" parent="menu_rpg_root" action="action_rpg_gremi" sequence="20"/>
+    <menuitem id="menu_rpg_missio" name="Missions" parent="menu_rpg_root" action="action_rpg_missio" sequence="30"/>
+    <menuitem id="menu_rpg_config" name="Configuració" parent="menu_rpg_root" sequence="90"/>
+    <menuitem id="menu_rpg_classe" name="Classes" parent="menu_rpg_config" action="action_rpg_classe" sequence="10"/>
+    <menuitem id="menu_rpg_habilitat" name="Habilitats" parent="menu_rpg_config" action="action_rpg_habilitat" sequence="20"/>
+    <menuitem id="menu_rpg_avaluador" name="Avaluador" parent="menu_rpg_config" action="action_rpg_avaluador" sequence="30"/>
+</odoo>

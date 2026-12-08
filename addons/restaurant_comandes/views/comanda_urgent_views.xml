@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vistes PRÒPIES (sense herència) per a comanda.urgent -->
+    <record id="view_comanda_urgent_list" model="ir.ui.view">
+        <field name="name">comanda.urgent.list</field>
+        <field name="model">comanda.urgent</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="recarrec_urgencia &gt; 20">
+                <field name="name"/>
+                <field name="data_comanda"/>
+                <field name="estat"/>
+                <field name="recarrec_urgencia"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_comanda_urgent_form" model="ir.ui.view">
+        <field name="name">comanda.urgent.form</field>
+        <field name="model">comanda.urgent</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="estat" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="data_comanda"/>
+                        </group>
+                        <group>
+                            <field name="recarrec_urgencia"/>
+                        </group>
+                    </group>
+                    <field name="instruccions_lliurament" placeholder="Instruccions de lliurament..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_comanda_urgent_search" model="ir.ui.view">
+        <field name="name">comanda.urgent.search</field>
+        <field name="model">comanda.urgent</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="filtre_avui" string="Comandes d'avui"
+                        domain="[('data_comanda', '&gt;=', 'today'), ('data_comanda', '&lt;', 'today +1d')]"/>
+                <filter name="recarrec_alt" string="Recàrrec elevat" domain="[('recarrec_urgencia', '&gt;', 20)]"/>
+                <group>
+                    <filter name="group_estat" string="Estat" context="{'group_by': 'estat'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acció amb view_ids, domain, context per defecte i filtre per defecte -->
+    <record id="action_comanda_urgent" model="ir.actions.act_window">
+        <field name="name">Comandes urgents</field>
+        <field name="res_model">comanda.urgent</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('estat', '!=', 'lliurat')]</field>
+        <field name="context">{'default_estat': 'esborrany', 'search_default_filtre_avui': 1}</field>
+        <field name="search_view_id" ref="view_comanda_urgent_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_comanda_urgent_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_comanda_urgent_form')})]"/>
+    </record>
+</odoo>

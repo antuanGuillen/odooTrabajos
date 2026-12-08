@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- ============================================== -->
+    <!-- LISTADO DE REGISTROS                           -->
+    <!-- ============================================== -->
+
+    <record id="view_avamet_weather_list" model="ir.ui.view">
+        <field name="name">avamet.weather.list</field>
+        <field name="model">avamet.weather</field>
+        <field name="arch" type="xml">
+            <list string="Registros meteorológicos"
+                  default_order="live_updated desc">
+
+                <header>
+                    <button
+                        name="action_import_demo_json"
+                        type="object"
+                        string="Importar JSON de AVAMET"
+                        display="always"
+                    />
+                </header>
+
+                <field name="name"/>
+                <field name="live_updated"/>
+                <field name="live_temp"/>
+                <field name="live_humidity"/>
+                <field name="live_pressure"/>
+                <field name="live_wind_kmh"/>
+                <field name="live_gust_kmh"/>
+                <field name="live_rain_1h_mm"/>
+
+            </list>
+        </field>
+    </record>
+
+
+    <!-- ============================================== -->
+    <!-- FICHA DEL REGISTRO                              -->
+    <!-- ============================================== -->
+
+    <record id="view_avamet_weather_form" model="ir.ui.view">
+        <field name="name">avamet.weather.form</field>
+        <field name="model">avamet.weather</field>
+        <field name="arch" type="xml">
+
+            <form string="Ficha meteorológica">
+
+                <header>
+                    <button
+                        name="action_load_webcam_images"
+                        type="object"
+                        string="Cargar fotografías"
+                        icon="fa-camera"
+                        class="oe_highlight"
+                    />
+                </header>
+
+                <sheet>
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Información del registro">
+                            <field name="external_id" readonly="1"/>
+                            <field name="live_updated"/>
+                        </group>
+
+                        <group string="Condiciones actuales">
+                            <field name="live_temp"/>
+                            <field name="live_humidity"/>
+                            <field name="live_pressure"/>
+                            <field name="live_wind_kmh"/>
+                            <field name="live_wind_dir"/>
+                            <field name="live_gust_kmh"/>
+                            <field name="live_rain_mm"/>
+                            <field name="live_rain_1h_mm"/>
+                        </group>
+                    </group>
+
+                    <separator string="Fotografías de las cámaras"/>
+
+                    <div class="row">
+
+                        <div class="col-6">
+                            <div class="card p-3 mb-3">
+                                <h4 class="text-center">
+                                    Cámara 1
+                                </h4>
+
+                                <field name="webcam1_file" readonly="1"/>
+
+                                <field
+                                    name="webcam1_image"
+                                    widget="image"
+                                    options="{'size': [640, 480]}"
+                                    class="img-fluid"
+                                />
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="card p-3 mb-3">
+                                <h4 class="text-center">
+                                    Cámara 2
+                                </h4>
+
+                                <field name="webcam2_file" readonly="1"/>
+
+                                <field
+                                    name="webcam2_image"
+                                    widget="image"
+                                    options="{'size': [640, 480]}"
+                                    class="img-fluid"
+                                />
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <notebook>
+
+                        <page string="Estadísticas diarias">
+                            <group>
+                                <group string="Temperatura">
+                                    <field name="day_temp_min"/>
+                                    <field name="day_temp_mean"/>
+                                    <field name="day_temp_max"/>
+                                </group>
+
+                                <group string="Humedad">
+                                    <field name="day_hum_min"/>
+                                    <field name="day_hum_mean"/>
+                                    <field name="day_hum_max"/>
+                                </group>
+
+                                <group string="Presión">
+                                    <field name="day_pres_min"/>
+                                    <field name="day_pres_mean"/>
+                                    <field name="day_pres_max"/>
+                                </group>
+
+                                <group string="Viento y lluvia">
+                                    <field name="day_wind_dir"/>
+                                    <field name="day_wind_mean"/>
+                                    <field name="day_gust_max"/>
+                                    <field name="day_rain_mm"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Estadísticas de 7 días">
+                            <group>
+                                <group string="Temperatura">
+                                    <field name="temp_points_7d"/>
+                                    <field name="temp_min_7d"/>
+                                    <field name="temp_mean_7d"/>
+                                    <field name="temp_max_7d"/>
+                                </group>
+
+                                <group string="Humedad">
+                                    <field name="humidity_points_7d"/>
+                                    <field name="humidity_min_7d"/>
+                                    <field name="humidity_mean_7d"/>
+                                    <field name="humidity_max_7d"/>
+                                </group>
+
+                                <group string="Viento">
+                                    <field name="wind_points_7d"/>
+                                    <field name="wind_min_7d"/>
+                                    <field name="wind_mean_7d"/>
+                                    <field name="wind_max_7d"/>
+                                </group>
+
+                                <group string="Presión">
+                                    <field name="pressure_points_7d"/>
+                                    <field name="pressure_min_7d"/>
+                                    <field name="pressure_mean_7d"/>
+                                    <field name="pressure_max_7d"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Estadísticas mensuales">
+                            <group>
+                                <group>
+                                    <field name="month"/>
+                                    <field name="month_days"/>
+                                    <field name="month_temp_min"/>
+                                    <field name="month_temp_mean"/>
+                                    <field name="month_temp_max"/>
+                                </group>
+
+                                <group>
+                                    <field name="month_humidity_mean"/>
+                                    <field name="month_pressure_mean"/>
+                                    <field name="month_wind_mean"/>
+                                    <field name="month_gust_max"/>
+                                    <field name="month_rain_total"/>
+                                    <field name="month_rainy_days"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Previsión">
+                            <group>
+                                <group>
+                                    <field name="forecast_2d_date"/>
+                                    <field name="forecast_2d_temp_min_c"/>
+                                    <field name="forecast_2d_temp_mean_c"/>
+                                    <field name="forecast_2d_temp_max_c"/>
+                                    <field name="forecast_2d_precip_mm"/>
+                                </group>
+
+                                <group>
+                                    <field name="forecast_2d_humidity_mean_pct"/>
+                                    <field name="forecast_2d_wind_mean_kmh"/>
+                                    <field name="forecast_2d_gust_max_kmh"/>
+                                    <field name="forecast_2d_pressure_mean_hpa"/>
+                                    <field name="forecast_2d_cloud_mean_pct"/>
+                                </group>
+                            </group>
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+            </form>
+
+        </field>
+    </record>
+
+
+    <!-- ============================================== -->
+    <!-- ACCIÓN Y MENÚ                                  -->
+    <!-- ============================================== -->
+
+    <record id="action_avamet_weather" model="ir.actions.act_window">
+        <field name="name">Registros meteorológicos</field>
+        <field name="res_model">avamet.weather</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_avamet_weather_root"
+        name="AVAMET"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_avamet_weather_records"
+        name="Registros meteorológicos"
+        parent="menu_avamet_weather_root"
+        action="action_avamet_weather"
+        sequence="10"
+    />
+
+</odoo>
